@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>British Culture Revision — CM1→CM11 + Exam Mode</title>
+  <style>
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      margin:0; padding:18px;
+      background:#0f1221; color:#e8e8ef;
+    }
+    h1{ font-size:22px; margin:0 0 8px; }
+    .legend{ opacity:.8; font-size:14px; margin-bottom:8px; }
+
+    /* Tabs */
+    .tabs{
+      display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;
+      position:sticky; top:0; background:#0f1221; padding:8px 0; z-index:5;
+    }
+    .tab{
+      padding:6px 10px; border-radius:10px;
+      background:#171a2d; border:1px solid #2a2f55; cursor:pointer; font-size:13px;
+      user-select:none;
+    }
+    .tab.active{ background:#262a45; color:#cfd3ff; border-color:#3a4180; }
+
+    /* Toolbar */
+    .toolbar{
+      display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 12px;
+      align-items:center;
+    }
+    input{
+      background:#101329; border:1px solid #2a2f55; color:#e8e8ef;
+      padding:6px 10px; border-radius:10px; font-size:13px; width:280px; outline:none;
+    }
+    button, .toggle{
+      background:#262a45; border:1px solid #30355a; color:#e8e8ef;
+      padding:6px 10px; border-radius:10px; cursor:pointer; font-size:13px;
+      user-select:none;
+    }
+    button:hover, .toggle:hover{ background:#2e3358; }
+    .toggle.active{ background:#3a4180; border-color:#4a52a0; }
+
+    .layout{
+      display:grid; grid-template-columns: 1.1fr .9fr; gap:12px;
+    }
+    @media (max-width: 1000px){ .layout{ grid-template-columns:1fr; } }
+
+    .card{
+      background:#171a2d; border:1px solid #262a45; border-radius:14px; padding:12px;
+      box-shadow:0 6px 18px rgba(0,0,0,.25);
+    }
+    .card h2{ margin:0 0 6px; font-size:18px; }
+    .card h3{ margin:12px 0 6px; font-size:15px; color:#cfd3ff; }
+    .card ul{ margin:6px 0 0 18px; line-height:1.5; }
+    .muted{ opacity:.75; font-size:13px; }
+
+    /* Events */
+    .event{
+      background:#101329; border:1px solid #2a2f55;
+      border-radius:10px; padding:8px 10px; margin:6px 0;
+      cursor:pointer; transition:.12s transform, .12s background;
+      display:flex; justify-content:space-between; gap:8px;
+    }
+    .event:hover{ transform: translateY(-1px); background:#14183a; }
+    .event .date{ font-weight:700; color:#b9c2ff; min-width:86px;}
+    .event .title{ flex:1; }
+
+    .panel{
+      margin-top:8px; background:#0b0e1e; border:1px solid #2a2f55;
+      border-radius:12px; padding:10px; min-height:90px;
+    }
+    .panel h4{ margin:0 0 6px; font-size:14px; color:#cfd3ff; }
+    .panel p{ margin:0; font-size:14px; line-height:1.45; }
+    .panel .reveal{
+      margin-top:8px; display:inline-block;
+    }
+
+    /* Quiz blocks */
+    .qblock{
+      background:#101329; border:1px solid #2a2f55; border-radius:12px;
+      padding:10px; margin:8px 0;
+    }
+    .qblock .qtitle{ font-weight:700; margin-bottom:6px; }
+    .options{ margin-left:14px; }
+    .option{ margin:4px 0; }
+    .answer{
+      margin-top:6px; padding-top:6px; border-top:1px dashed #2a2f55; display:none;
+      color:#cfd3ff; line-height:1.4;
+    }
+    .answer.show{ display:block; }
+    .small-btn{ font-size:12px; padding:4px 8px; border-radius:8px; }
+    .pill{
+      font-size:11px; padding:2px 6px; border-radius:999px; background:#262a45;
+      border:1px solid #30355a; color:#cfd3ff; margin-left:6px;
+    }
+
+    /* Exam mode */
+    .exam-wrap{
+      margin-top:10px;
+      background:#0b0e1e; border:1px solid #2a2f55; border-radius:14px; padding:12px;
+    }
+    .exam-head{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:8px;
+    }
+    .timer{
+      font-weight:800; font-size:16px; padding:4px 8px; border-radius:8px;
+      background:#171a2d; border:1px solid #2a2f55; color:#cfd3ff;
+    }
+    .exam-section-title{
+      margin:10px 0 6px; font-size:15px; color:#cfd3ff; font-weight:700;
+    }
+    .mcq-item{
+      background:#101329; border:1px solid #2a2f55; border-radius:12px;
+      padding:10px; margin:8px 0;
+    }
+    .mcq-item .stem{ font-weight:700; margin-bottom:6px; }
+    .mcq-item label{ display:block; margin:4px 0; cursor:pointer; }
+    .scorebox{
+      margin-top:10px; padding:10px; border-radius:12px;
+      background:#171a2d; border:1px solid #2a2f55;
+      font-size:15px;
+    }
+    textarea{
+      width:100%; min-height:70px; background:#101329; color:#e8e8ef;
+      border:1px solid #2a2f55; border-radius:10px; padding:8px; font-size:14px;
+      outline:none; line-height:1.45;
+    }
+  </style>
+</head>
+<body>
+
+<h1>British Culture & Civilization — Super Revision Pack (CM1→CM11)</h1>
+<div class="legend">
+  Tabs = courses. Click events to explain. Quiz Mode hides explanations first.<br/>
+  Exam Mode simulates the real test: 20 MCQs (auto score) + 5 short Qs + 1 paragraph prompt.
+</div>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="toolbar">
+  <input id="search" placeholder="Search (e.g., devolution, Iraq, austerity, Britpop)">
+  <button onclick="clearSearch()">Clear</button>
+
+  <div id="quizToggle" class="toggle" onclick="toggleQuizMode()">
+    Quiz Mode: OFF
+  </div>
+
+  <button class="small-btn" onclick="randomCM()">Random CM</button>
+  <button class="small-btn" onclick="openExam()">🔥 Exam Mode</button>
+</div>
+
+<div id="content"></div>
+
+<!-- EXAM MODE AREA -->
+<div id="examArea" class="exam-wrap" style="display:none;"></div>
+
+<script>
+/* =========================================================
+   DATA (CM1→CM11)
+   Notes: these are your summaries re-packed into an app.
+   ========================================================= */
+const CMS = [
+  {
+    id:"CM1",
+    title:"CM1 — Early 1990s: From Thatcher to Major",
+    summary:[
+      "Transition decade: end of Thatcherism, Major’s fragile leadership.",
+      "Economic humiliation (Black Wednesday), Euroscepticism, NI violence → peace path.",
+      "Cultural seeds of 90s renewal (raves, Britpop roots, Premier League)."
+    ],
+    keyPoints:[
+      "Thatcherism legacy: privatisation, deregulation, deindustrialisation → North/South divide.",
+      "Major PM 1990; surprise Conservative win 1992.",
+      "Maastricht (1992) splits Conservatives over Europe.",
+      "‘Back to Basics’ + sleaze scandals weaken government.",
+      "Troubles continue but peace groundwork starts (1993–94)."
+    ],
+    events:[
+      {date:"1990", title:"Thatcher resigns", text:"End of Thatcher era after party pressure and Europe divisions; John Major becomes PM."},
+      {date:"1992", title:"Black Wednesday", text:"UK forced out of ERM; pound collapses; Conservatives lose economic credibility."},
+      {date:"1993", title:"Downing Street Declaration", text:"UK–Ireland statement opening NI peace process."},
+      {date:"1994", title:"IRA ceasefire", text:"Major peace step toward ending Troubles; later breaks then returns."},
+      {date:"1992", title:"Premier League created", text:"Football becomes globalised/commercial; new identity symbol."},
+      {date:"1994", title:"Criminal Justice Act", text:"Targets raves/acid house; generational clash around youth culture."}
+    ],
+    keyData:[
+      "Black Wednesday (1992) = ERM exit + political humiliation."
+    ],
+    examAngles:[
+      "Why were the early 1990s a turning point for UK politics?",
+      "How did Europe become a structural Conservative weakness?"
+    ],
+    mcq:[
+      { q:"Black Wednesday happened in…", options:["1990","1992","1994","1997"], answer:"1992", explain:"1992 ERM exit destroyed Tory economic credibility."},
+      { q:"John Major replaced Thatcher in…", options:["1989","1990","1992","1997"], answer:"1990", explain:"Thatcher resigned in 1990; Major became PM."},
+      { q:"Which treaty split Conservatives over Europe?", options:["Lisbon","Maastricht","Rome","Nice"], answer:"Maastricht", explain:"Maastricht (1992) triggered deep Eurosceptic divisions."},
+      { q:"The Premier League was created in…", options:["1986","1990","1992","1996"], answer:"1992", explain:"1992 launch with Sky money reshaped football culture."},
+      { q:"The 1994 Criminal Justice Act is linked to…", options:["tax reform","rave culture policing","NI peace","EU opt-outs"], answer:"rave culture policing", explain:"It targeted raves/acid house gatherings."}
+    ],
+    shorts:[
+      {q:"Define Black Wednesday in one line.", a:"1992: UK forced out of ERM after pound speculation; huge Tory humiliation."},
+      {q:"What did the Downing Street Declaration do?", a:"1993: opened formal NI peace process with UK–Irish principles."},
+      {q:"Give one cultural change of early 1990s Britain.", a:"Rise of rave/acid house and early Britpop roots; Premier League boom."}
+    ],
+    paragraphs:[
+      {q:"Explain why the Conservatives lost legitimacy in the early 1990s.",
+       plan:"Use Black Wednesday → economy trust collapse; Maastricht → Europe civil war; sleaze + Back to Basics hypocrisy; conclude with path to 1997 Labour landslide."}
+    ]
+  },
+
+  {
+    id:"CM2",
+    title:"CM2 — Social & Cultural Context of the 1990s",
+    summary:[
+      "1990s Britain reinvents itself culturally (‘Cool Britannia’).",
+      "Multicultural reality grows alongside racism debates.",
+      "Britpop, Euro 96 patriotism, early digital turn."
+    ],
+    keyPoints:[
+      "Multicultural everyday Britain becomes mainstream.",
+      "Stephen Lawrence → Macpherson Report (1999): institutional racism.",
+      "Cool Britannia = youth/creative branding; Blair embraces it.",
+      "Britpop + Spice Girls export Britishness.",
+      "Euro 96 + Premier League fuel positive patriotism.",
+      "Digital shift: dial-up, mobiles, PlayStation, multi-TV."
+    ],
+    events:[
+      {date:"1993", title:"Stephen Lawrence murder", text:"Racist murder becomes defining case for policing and race debate."},
+      {date:"1996", title:"Euro 96", text:"Cultural peak of 90s optimism and positive patriotism."},
+      {date:"1999", title:"Macpherson Report", text:"Police labelled ‘institutionally racist’."}
+    ],
+    keyData:[
+      "Macpherson Report (1999) = institutional racism finding."
+    ],
+    examAngles:[
+      "How did Cool Britannia reshape identity?",
+      "Britpop/football as nationalism."
+    ],
+    mcq:[
+      {q:"Macpherson Report concluded police were…", options:["institutionally racist","pro-EU","too small","militarised"], answer:"institutionally racist", explain:"After Stephen Lawrence case."},
+      {q:"‘Cool Britannia’ refers to…", options:["Cold War policy","90s cultural branding","NI peace","tax cuts"], answer:"90s cultural branding", explain:"Youthful creative UK image."},
+      {q:"Euro 96 mattered because it…", options:["ended Thatcherism","boosted positive patriotism","caused recession","started Brexit"], answer:"boosted positive patriotism", explain:"‘Three Lions’ mood."},
+      {q:"Britpop was a reaction against…", options:["US grunge dominance","EU treaties","bank deregulation","NI violence"], answer:"US grunge dominance", explain:"Reasserted British sound."},
+      {q:"Spice Girls symbolised…", options:["Girl Power","austerity","Maastricht","Afghanistan"], answer:"Girl Power", explain:"Iconic 90s pop export."}
+    ],
+    shorts:[
+      {q:"What is Cool Britannia?", a:"Late-90s branding of a modern, creative, confident Britain (music, art, fashion)."},
+      {q:"Why Stephen Lawrence case key?", a:"Exposed racist policing; led to Macpherson Report."},
+      {q:"One symbol of 90s patriotism?", a:"Euro 96 / ‘Three Lions’ anthem."}
+    ],
+    paragraphs:[
+      {q:"Discuss multiculturalism in 1990s Britain.",
+       plan:"Define multicultural mainstreaming; mention Stephen Lawrence + Macpherson; cultural hybridity; tensions vs optimism; conclude on identity shift."}
+    ]
+  },
+
+  {
+    id:"CM3",
+    title:"CM3 — The Road to New Labour",
+    summary:[
+      "New Labour rises from Tory collapse + Labour modernisation.",
+      "Blair rebrands Labour (Third Way) and dominates media.",
+      "1997 landslide opens reform era."
+    ],
+    keyPoints:[
+      "Tory decline: Black Wednesday, Europe splits, sleaze.",
+      "Blair leader 1994; Clause IV rewritten 1995.",
+      "Third Way: pro-market + social justice.",
+      "Spin/media mastery central.",
+      "1997 landslide → huge mandate; min wage, devolution, GFA."
+    ],
+    events:[
+      {date:"1995", title:"Clause IV rewritten", text:"Symbolic break with old socialism; New Labour born."},
+      {date:"1997", title:"Labour landslide", text:"418 seats; Conservatives collapse."}
+    ],
+    keyData:["1997 Labour 418 seats."],
+    examAngles:["How did Blair make Labour electable?"],
+    mcq:[
+      {q:"Clause IV rewritten in…", options:["1992","1994","1995","1997"], answer:"1995", explain:"Dropped nationalisation clause."},
+      {q:"New Labour ideology called…", options:["Third Way","Thatcherism","Eurorealism","Hard Left"], answer:"Third Way", explain:"Markets + welfare mix."},
+      {q:"New Labour landslide year…", options:["1992","1997","2001","2010"], answer:"1997", explain:"Historic win."},
+      {q:"Minimum wage introduced in…", options:["1997","1998","1999","2003"], answer:"1999", explain:"Key reform."},
+      {q:"Main Tory weakness pre-1997…", options:["Euro 96","Black Wednesday","7/7","Covid"], answer:"Black Wednesday", explain:"Destroyed trust."}
+    ],
+    shorts:[
+      {q:"Define Third Way.", a:"Centrist Labour ideology combining markets with social justice / active state."},
+      {q:"Why Clause IV change important?", a:"Showed Labour was no longer socialist-nationalising; appealed to middle voters."},
+      {q:"One early New Labour reform.", a:"Devolution / GFA / minimum wage."}
+    ],
+    paragraphs:[
+      {q:"To what extent was New Labour a break with Old Labour?",
+       plan:"Clause IV as symbol; Third Way economics; continuity on social justice; conclude balanced view."}
+    ]
+  },
+
+  {
+    id:"CM4",
+    title:"CM4 — Devolution",
+    summary:[
+      "New Labour decentralises the UK (1997–99).",
+      "Scottish Parliament, Welsh Assembly, NI power-sharing.",
+      "Stabilises short term, fuels nationalism long term."
+    ],
+    keyPoints:[
+      "1997 referenda Scotland/Wales Yes.",
+      "Scottish Parliament strong domestic powers.",
+      "Welsh Assembly weaker initially then expands.",
+      "GFA 1998 ends most Troubles; NI Assembly.",
+      "Multi-national UK identity emerges."
+    ],
+    events:[
+      {date:"1997", title:"Devolution referenda", text:"Scotland/Wales vote for new self-governing bodies."},
+      {date:"1998", title:"Good Friday Agreement", text:"Peace deal + power-sharing NI Assembly."},
+      {date:"1999", title:"Scottish Parliament opens", text:"First since 1707."}
+    ],
+    keyData:[
+      "GFA referenda: 71% Yes NI; 94% Yes RoI."
+    ],
+    examAngles:["Did devolution strengthen or weaken the Union?"],
+    mcq:[
+      {q:"Devolution referenda held in…", options:["1995","1997","1999","2001"], answer:"1997", explain:"Immediately after Labour win."},
+      {q:"GFA signed in…", options:["1994","1997","1998","1999"], answer:"1998", explain:"Core peace deal."},
+      {q:"RoI voted 94% Yes to GFA.", options:["True","False"], answer:"True", explain:"Separate referendum in Republic."},
+      {q:"Scottish Parliament opened in…", options:["1997","1998","1999","2001"], answer:"1999", explain:"Start of devolution institutions."},
+      {q:"Devolution primarily means…", options:["centralisation","transfer of powers","EU exit","military policy"], answer:"transfer of powers", explain:"Westminster → nations."}
+    ],
+    shorts:[
+      {q:"Define devolution.", a:"Transfer of domestic powers from Westminster to Scotland/Wales/NI institutions."},
+      {q:"Name one devolved power in Scotland.", a:"Health / education / justice / housing / transport."},
+      {q:"Why GFA landmark?", a:"Ended most NI violence via power-sharing and consent principle."}
+    ],
+    paragraphs:[
+      {q:"Explain the political significance of devolution.",
+       plan:"Historic centralisation → new parliaments; identity shift; short-term stabilisation; long-term nationalist rise."}
+    ]
+  },
+
+  {
+    id:"CM5",
+    title:"CM5 — Blair’s Britain in the 2000s",
+    summary:[
+      "Third Way modernises Britain with big social reforms.",
+      "Multicultural confidence grows but security tensions appear.",
+      "Prosperity hides inequality + spin backlash."
+    ],
+    keyPoints:[
+      "Third Way governance + PFI/PPPs.",
+      "NHS/education investment, academies, tuition fees.",
+      "Minimum wage, Sure Start, civil partnerships.",
+      "EU enlargement migration reshapes society.",
+      "2001 riots + 7/7 intensify integration debate.",
+      "Reality TV + 24-hour news → spin distrust."
+    ],
+    events:[
+      {date:"2001", title:"Northern riots", text:"Bradford/Oldham/Burnley unrest → integration tensions."},
+      {date:"2004", title:"Civil Partnerships Act", text:"Legal recognition for same-sex couples."}
+    ],
+    keyData:["NHS spending sharply increased 1997–2007."],
+    examAngles:["Why is Blair’s Britain a paradox?"],
+    mcq:[
+      {q:"Blair’s model called…", options:["Third Way","Hard Brexit","Keynesianism","Green Deal"], answer:"Third Way", explain:"Markets + welfare."},
+      {q:"Civil Partnerships Act year…", options:["2001","2003","2004","2007"], answer:"2004", explain:"Major liberal reform."},
+      {q:"Early integration tension events include…", options:["Northern riots","Euro 96","Black Wednesday","Bloomberg"], answer:"Northern riots", explain:"2001 unrest."},
+      {q:"Reality TV symbol…", options:["Big Brother","The Crown","Downton Abbey","Top Gear"], answer:"Big Brother", explain:"Starts 2000."},
+      {q:"PFI mainly used for…", options:["war funding","public projects with private capital","EU entry","NI peace"], answer:"public projects with private capital", explain:"Public-private funding."}
+    ],
+    shorts:[
+      {q:"One Third Way achievement?", a:"Min wage / NHS investment / Sure Start / civil partnerships."},
+      {q:"One criticism of Blair’s 2000s?", a:"Spin politics, inequality, PFI debts, Iraq legacy."},
+      {q:"One effect of EU enlargement migration?", a:"Greater diversity + identity politics tension."}
+    ],
+    paragraphs:[
+      {q:"Assess New Labour domestic achievements in the 2000s.",
+       plan:"List reforms (NHS/education/min wage/civil rights); then limits (inequality, spin, PFI, riots/7-7)." }
+    ]
+  },
+
+  {
+    id:"CM6",
+    title:"CM6 — Foreign Policy & War on Terror (Blair)",
+    summary:[
+      "Liberal interventionism + US alliance redefine UK foreign policy.",
+      "Iraq destroys legitimacy after early humanitarian wins.",
+      "7/7 reshapes security + identity politics."
+    ],
+    keyPoints:[
+      "Chicago Speech (1999) doctrine.",
+      "Kosovo/Sierra Leone successes.",
+      "9/11 → Afghanistan war.",
+      "Iraq war based on WMD case → collapse of trust.",
+      "1M anti-war protest.",
+      "7/7 home-grown terror shock."
+    ],
+    events:[
+      {date:"1999", title:"Chicago Speech", text:"Blair moral duty to intervene doctrine."},
+      {date:"2003", title:"Iraq War", text:"UK joins US; WMD scandal."},
+      {date:"2005", title:"7/7 bombings", text:"52 dead; home-grown terrorists."}
+    ],
+    keyData:["7/7: 52 killed, ~700 injured."],
+    examAngles:["Why did Iraq destroy Blair’s reputation?"],
+    mcq:[
+      {q:"Chicago Speech year…", options:["1997","1999","2001","2003"], answer:"1999", explain:"Defines liberal interventionism."},
+      {q:"Iraq invasion year…", options:["2001","2003","2005","2007"], answer:"2003", explain:"WMD controversy."},
+      {q:"Largest protest in UK modern history against…", options:["Iraq war","Brexit","tuition fees","Covid"], answer:"Iraq war", explain:"15 Feb 2003."},
+      {q:"7/7 year…", options:["2001","2003","2005","2008"], answer:"2005", explain:"London bombings."},
+      {q:"Early humanitarian success example…", options:["Sierra Leone","Brexit","Black Wednesday","Truss budget"], answer:"Sierra Leone", explain:"2000 intervention stabilised country."}
+    ],
+    shorts:[
+      {q:"Define liberal interventionism.", a:"Belief UK should intervene to stop atrocities / defend human rights."},
+      {q:"Why Iraq controversial?", a:"WMD claims false; occupation chaos; seen as choice war."},
+      {q:"Impact of 7/7?", a:"Stronger anti-terror laws + identity/radicalisation debate."}
+    ],
+    paragraphs:[
+      {q:"Discuss Blair’s foreign policy legacy.",
+       plan:"Start with moral doctrine + Kosovo/Sierra Leone; pivot to 9/11 alignment; Iraq disaster; conclude on trust collapse."}
+    ]
+  },
+
+  {
+    id:"CM7",
+    title:"CM7 — Gordon Brown & the 2008 Crisis",
+    summary:[
+      "Brown manages the crash but loses political legitimacy.",
+      "UK vulnerable due to finance dependence.",
+      "Deficit surge → austerity narrative."
+    ],
+    keyPoints:[
+      "Brown becomes PM 2007.",
+      "Northern Rock bank run 2007.",
+      "2008 crisis hits City-heavy economy.",
+      "Bank bailouts praised internationally.",
+      "Recession + deficit → Labour blamed, loses 2010."
+    ],
+    events:[
+      {date:"2007", title:"Northern Rock run", text:"First UK bank run in 150 years."},
+      {date:"2008", title:"Financial crisis", text:"Brown bailouts prevent collapse; deficit explodes."}
+    ],
+    keyData:["Deficit around 10% GDP peak."],
+    examAngles:["Why did Brown lose despite saving banks?"],
+    mcq:[
+      {q:"Brown became PM in…", options:["2003","2005","2007","2010"], answer:"2007", explain:"Replaced Blair."},
+      {q:"Northern Rock crisis year…", options:["2005","2007","2008","2010"], answer:"2007", explain:"Pre-crash warning."},
+      {q:"Financial crisis year…", options:["2003","2005","2008","2012"], answer:"2008", explain:"Global crash hits UK."},
+      {q:"Austerity justification deficit about…", options:["2% GDP","5% GDP","10% GDP","20% GDP"], answer:"10% GDP", explain:"Peak deficit framing."},
+      {q:"Labour lost power in…", options:["2008","2010","2014","2016"], answer:"2010", explain:"Coalition forms."}
+    ],
+    shorts:[
+      {q:"What was Northern Rock?", a:"A bank run in 2007 showing UK banking fragility."},
+      {q:"Brown’s main crisis response?", a:"Massive bank bailouts/partial nationalisations."},
+      {q:"Political result of crash?", a:"Labour blamed; lost 2010."}
+    ],
+    paragraphs:[
+      {q:"Explain how the 2008 crisis reshaped UK politics.",
+       plan:"Crash → bailout → deficit narrative → coalition/austerity → distrust → Brexit road."}
+    ]
+  },
+
+  {
+    id:"CM8",
+    title:"CM8 — Coalition Government (2010–2015)",
+    summary:[
+      "First modern coalition; austerity reshapes society.",
+      "Lib Dem collapse over tuition fees.",
+      "Scotland/EU tensions rise."
+    ],
+    keyPoints:[
+      "2010 hung parliament → coalition.",
+      "Austerity cuts + welfare reform.",
+      "Tuition fees tripled → protests.",
+      "2014 Scottish referendum No but SNP strengthens.",
+      "UKIP rise → EU referendum promise."
+    ],
+    events:[
+      {date:"2010", title:"Coalition formed", text:"Cameron PM; Clegg DPM; austerity agenda."},
+      {date:"2014", title:"Scottish referendum", text:"No 55–45; turnout ~84%."}
+    ],
+    keyData:["Turnout 84% (Scotland 2014)."],
+    examAngles:["Austerity: necessity or ideology?"],
+    mcq:[
+      {q:"Coalition formed in…", options:["2008","2010","2014","2016"], answer:"2010", explain:"Hung parliament."},
+      {q:"Tuition fees rose to…", options:["£3k","£6k","£9k","£12k"], answer:"£9k", explain:"Lib Dem betrayal."},
+      {q:"Scottish referendum year…", options:["2010","2012","2014","2016"], answer:"2014", explain:"Independence vote."},
+      {q:"Austerity justified mainly by…", options:["deficit emergency","EU order","war cost","Britpop"], answer:"deficit emergency", explain:"Post-crash debt narrative."},
+      {q:"UKIP pressure led to…", options:["EU referendum promise","NI war","Euro entry","Iraq"], answer:"EU referendum promise", explain:"Bloomberg Speech."}
+    ],
+    shorts:[
+      {q:"What is austerity?", a:"Cuts to public spending/welfare after 2010 to reduce deficit."},
+      {q:"Why Lib Dems collapsed?", a:"They reversed tuition-fees pledge."},
+      {q:"Effect of 2014 vote?", a:"No won but nationalism strengthened."}
+    ],
+    paragraphs:[
+      {q:"Assess the impact of austerity on British society.",
+       plan:"Cuts to services; regional inequality; distrust; link to Brexit mood."}
+    ]
+  },
+
+  {
+    id:"CM9",
+    title:"CM9 — Brexit Referendum (2016)",
+    summary:[
+      "Brexit rooted in Tory splits + UKIP pressure.",
+      "Leave wins with sovereignty/immigration discourse.",
+      "Vote reveals deep divides."
+    ],
+    keyPoints:[
+      "Cameron promise 2013 → referendum 2016.",
+      "Leave = Take Back Control; Remain = economy risk.",
+      "Leave wins 51.9%.",
+      "Scotland/NI/London Remain; older/working-class England Leave."
+    ],
+    events:[
+      {date:"23 Jun 2016", title:"Brexit vote", text:"Leave 51.9% vs Remain 48.1%."}
+    ],
+    keyData:["52% Leave / 48% Remain."],
+    examAngles:["Why did Leave win?"],
+    mcq:[
+      {q:"Brexit referendum date…", options:["2014","23 Jun 2016","2019","31 Jan 2020"], answer:"23 Jun 2016", explain:"Leave majority."},
+      {q:"Main Leave slogan…", options:["Take Back Control","Stronger Together","Project Fear","Get Brexit Done"], answer:"Take Back Control", explain:"Sovereignty frame."},
+      {q:"Scotland voted mostly…", options:["Remain","Leave","split 50-50"], answer:"Remain", explain:"Around 62% Remain."},
+      {q:"Cameron promised referendum to…", options:["manage Tory splits + UKIP","stop NI violence","join Euro"], answer:"manage Tory splits + UKIP", explain:"Party management gamble."},
+      {q:"Result closest to…", options:["52–48 Leave","60–40 Leave","55–45 Remain"], answer:"52–48 Leave", explain:"Near even split."}
+    ],
+    shorts:[
+      {q:"Two drivers of Leave win?", a:"Sovereignty/‘control’ + immigration anxiety (plus austerity distrust)."},
+      {q:"What happened to Cameron?", a:"Resigned 24 June 2016."},
+      {q:"One divide shown by Brexit?", a:"England/Wales Leave vs Scotland/NI/London Remain; old vs young."}
+    ],
+    paragraphs:[
+      {q:"Explain Brexit as a crisis of identity.",
+       plan:"Sovereignty nostalgia; immigration/hyper-localism; distrust of elites; regional divides; conclude on post-imperial identity question."}
+    ]
+  },
+
+  {
+    id:"CM10",
+    title:"CM10 — Brexit Negotiations & Divisions (2016–2019)",
+    summary:[
+      "Irish border makes Brexit structurally hard.",
+      "Backstop deadlock destroys May.",
+      "Johnson resolves via NI Protocol + election win."
+    ],
+    keyPoints:[
+      "Article 50 March 2017.",
+      "2017 election fail → DUP leverage.",
+      "Backstop joins NI to EU rules → sovereignty paradox.",
+      "Deal rejected 3x; May resigns 2019.",
+      "Johnson ‘Get Brexit Done’ landslide."
+    ],
+    events:[
+      {date:"2017", title:"Article 50", text:"Formal two-year exit process begins."},
+      {date:"2019", title:"Johnson landslide", text:"Breaks deadlock."}
+    ],
+    keyData:["Backstop/Irish border = key deadlock."],
+    examAngles:["Why did May fail?"],
+    mcq:[
+      {q:"Article 50 triggered in…", options:["2016","2017","2018"], answer:"2017", explain:"Exit clock begins."},
+      {q:"Backstop aimed to avoid…", options:["hard NI border","Euro entry","NHS cuts"], answer:"hard NI border", explain:"Protect GFA."},
+      {q:"May’s deal rejected…", options:["once","three times"], answer:"three times", explain:"Parliament paralysis."},
+      {q:"Johnson slogan…", options:["Get Brexit Done","Take Back Control"], answer:"Get Brexit Done", explain:"2019 election."},
+      {q:"May resigned in…", options:["2017","2018","2019"], answer:"2019", explain:"After repeated defeats."}
+    ],
+    shorts:[
+      {q:"What is the backstop?", a:"Insurance to keep NI aligned with EU to avoid hard border if no trade deal."},
+      {q:"Why DUP opposed?", a:"It separated NI from GB rules."},
+      {q:"What ended May’s premiership?", a:"Her deal rejected three times."}
+    ],
+    paragraphs:[
+      {q:"Explain why Brexit negotiations were so hard.",
+       plan:"Irish border paradox; internal Tory split; DUP role; EU red lines; conclude on identity war."}
+    ]
+  },
+
+  {
+    id:"CM11",
+    title:"CM11 — Britain Today (2020s)",
+    summary:[
+      "Post-Brexit Britain: instability, cost-of-living, fragile Union.",
+      "Covid shock + PM chaos undermine trust.",
+      "Soft power remains strong."
+    ],
+    keyPoints:[
+      "UK leaves EU 2020.",
+      "Covid lockdowns, furlough, vaccine success but scandals.",
+      "Partygate → Johnson resigns 2022.",
+      "Truss mini-budget crash; resigns after 45 days.",
+      "Sunak stabilises amid inflation/strikes.",
+      "Scotland independence + NI Protocol tensions."
+    ],
+    events:[
+      {date:"2020", title:"Brexit implemented", text:"UK exits EU; new trade/political era."},
+      {date:"2022", title:"Truss mini-budget", text:"Market panic → shortest PM tenure (45 days)."}
+    ],
+    keyData:["Liz Truss: 45 days."],
+    examAngles:["Is Britain stronger/weaker post-Brexit?"],
+    mcq:[
+      {q:"UK left EU in…", options:["2016","2019","2020","2022"], answer:"2020", explain:"Exit on 31 Jan 2020."},
+      {q:"Partygate mainly damaged…", options:["Johnson","Brown","Clegg"], answer:"Johnson", explain:"Contributed to resignation."},
+      {q:"Truss resigned after…", options:["45 days","120 days"], answer:"45 days", explain:"Shortest PM tenure."},
+      {q:"Furlough linked to…", options:["Covid","Iraq","Brexit vote"], answer:"Covid", explain:"Job protection scheme."},
+      {q:"Union pressure strongest in…", options:["Scotland & NI","Kent"], answer:"Scotland & NI", explain:"Independence + Protocol."}
+    ],
+    shorts:[
+      {q:"One major UK challenge in 2020s?", a:"Cost-of-living crisis / distrust / Union tensions."},
+      {q:"Why Johnson fell?", a:"Partygate + credibility collapse."},
+      {q:"Truss mini-budget effect?", a:"Market shock and resignation."}
+    ],
+    paragraphs:[
+      {q:"Assess Britain’s situation in the 2020s.",
+       plan:"Brexit + Covid shock; PM instability; economy/inflation; Union fragility; end with soft-power/global role."}
+    ]
+  }
+];
+
+/* =========================
+   APP LOGIC
+========================= */
+let activeId = CMS[0].id;
+let quizMode = false;
+let timerInterval = null;
+
+const tabsEl = document.getElementById("tabs");
+const contentEl = document.getElementById("content");
+const searchEl = document.getElementById("search");
+const quizToggleEl = document.getElementById("quizToggle");
+const examArea = document.getElementById("examArea");
+
+function renderTabs(){
+  tabsEl.innerHTML = "";
+  CMS.forEach(cm=>{
+    const t = document.createElement("div");
+    t.className = "tab" + (cm.id===activeId?" active":"");
+    t.textContent = cm.id;
+    t.onclick = ()=>{ activeId=cm.id; renderContent(); renderTabs(); closeExam(); };
+    tabsEl.appendChild(t);
+  });
+}
+
+function toggleQuizMode(){
+  quizMode = !quizMode;
+  quizToggleEl.textContent = `Quiz Mode: ${quizMode?"ON":"OFF"}`;
+  quizToggleEl.classList.toggle("active", quizMode);
+  renderContent();
+}
+
+function showInfo(panelEl, ev){
+  if(quizMode){
+    panelEl.innerHTML = `
+      <h4>${ev.date} — ${ev.title} <span class="pill">QUIZ</span></h4>
+      <p><em>Explain it first in your own words.</em></p>
+      <button class="reveal small-btn" onclick="this.nextElementSibling.classList.toggle('show')">
+        Reveal explanation
+      </button>
+      <p class="answer">${ev.text}</p>
+    `;
+  } else {
+    panelEl.innerHTML = `
+      <h4>${ev.date} — ${ev.title}</h4>
+      <p>${ev.text}</p>
+    `;
+  }
+}
+
+function renderMCQ(cm){
+  return cm.mcq.map((m, idx)=>`
+    <div class="qblock">
+      <div class="qtitle">MCQ ${idx+1}. ${m.q}</div>
+      <div class="options">
+        ${m.options.map(o=>`<div class="option">• ${o}</div>`).join("")}
+      </div>
+      <button class="small-btn" onclick="this.nextElementSibling.classList.toggle('show')">
+        Reveal answer
+      </button>
+      <div class="answer">
+        <strong>Answer:</strong> ${m.answer}<br/>
+        ${m.explain}
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderShorts(cm){
+  return cm.shorts.map((s, idx)=>`
+    <div class="qblock">
+      <div class="qtitle">Short Q${idx+1}. ${s.q}</div>
+      <textarea placeholder="Write your answer here..."></textarea>
+      <button class="small-btn" onclick="this.nextElementSibling.classList.toggle('show')">
+        Reveal model answer
+      </button>
+      <div class="answer">${s.a}</div>
+    </div>
+  `).join("");
+}
+
+function renderParagraphs(cm){
+  return cm.paragraphs.map((p, idx)=>`
+    <div class="qblock">
+      <div class="qtitle">Paragraph Prompt ${idx+1}. ${p.q}</div>
+      <textarea placeholder="Plan your paragraph here..."></textarea>
+      <button class="small-btn" onclick="this.nextElementSibling.classList.toggle('show')">
+        Reveal safe plan
+      </button>
+      <div class="answer">${p.plan}</div>
+    </div>
+  `).join("");
+}
+
+function renderContent(){
+  const filter = searchEl.value.toLowerCase().trim();
+  const cm = CMS.find(x=>x.id===activeId);
+
+  const courseText = (
+    cm.title + " " +
+    cm.summary.join(" ") + " " +
+    cm.keyPoints.join(" ") + " " +
+    cm.events.map(e=>e.date+" "+e.title+" "+e.text).join(" ") + " " +
+    cm.keyData.join(" ") + " " +
+    cm.examAngles.join(" ") + " " +
+    cm.mcq.map(m=>m.q+" "+m.options.join(" ")+" "+m.answer).join(" ") + " " +
+    cm.shorts.map(s=>s.q+" "+s.a).join(" ") + " " +
+    cm.paragraphs.map(p=>p.q+" "+p.plan).join(" ")
+  ).toLowerCase();
+
+  if(filter && !courseText.includes(filter)){
+    contentEl.innerHTML = `
+      <div class="card">
+        <h2>${cm.title}</h2>
+        <p class="muted">No matches in this CM for “${filter}”. Try another CM tab or clear search.</p>
+      </div>
+    `;
+    return;
+  }
+
+  contentEl.innerHTML = `
+    <div class="layout">
+      <div class="card">
+        <h2>${cm.title}</h2>
+
+        <h3>Summary</h3>
+        <ul>${cm.summary.map(s=>`<li>${s}</li>`).join("")}</ul>
+
+        <h3>Key Points</h3>
+        <ul>${cm.keyPoints.map(p=>`<li>${p}</li>`).join("")}</ul>
+
+        <h3>Key Data / Numbers</h3>
+        <ul>${cm.keyData.map(d=>`<li>${d}</li>`).join("")}</ul>
+
+        <h3>Typical Exam Angles</h3>
+        <ul>${cm.examAngles.map(q=>`<li>${q}</li>`).join("")}</ul>
+
+        <h3>Practice MCQs</h3>
+        ${renderMCQ(cm)}
+
+        <h3>Practice Short Questions</h3>
+        ${renderShorts(cm)}
+
+        <h3>Paragraph Prompts + Safe Plans</h3>
+        ${renderParagraphs(cm)}
+      </div>
+
+      <div class="card">
+        <h3>Key Events (click to explain)</h3>
+        <div id="eventsList">
+          ${cm.events.map(e=>`
+            <div class="event">
+              <div class="date">${e.date}</div>
+              <div class="title">${e.title}</div>
+              <div>➜</div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="panel" id="infoPanel"></div>
+      </div>
+    </div>
+  `;
+
+  const list = document.getElementById("eventsList");
+  const panel = document.getElementById("infoPanel");
+
+  [...list.querySelectorAll(".event")].forEach((el, i)=>{
+    el.onclick = ()=> showInfo(panel, cm.events[i]);
+  });
+
+  showInfo(panel, cm.events[0]);
+}
+
+function clearSearch(){
+  searchEl.value="";
+  renderContent();
+}
+
+function randomCM(){
+  activeId = CMS[Math.floor(Math.random()*CMS.length)].id;
+  renderTabs();
+  renderContent();
+  closeExam();
+}
+
+searchEl.addEventListener("input", renderContent);
+
+/* =========================
+   EXAM MODE
+========================= */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function gatherAllMCQ(){
+  const all = [];
+  CMS.forEach(cm=>{
+    cm.mcq.forEach(m=>{
+      all.push({cm:cm.id, ...m});
+    });
+  });
+  return all;
+}
+
+function gatherAllShorts(){
+  const all = [];
+  CMS.forEach(cm=>{
+    cm.shorts.forEach(s=> all.push({cm:cm.id, ...s}));
+  });
+  return all;
+}
+
+function gatherAllParagraphs(){
+  const all = [];
+  CMS.forEach(cm=>{
+    cm.paragraphs.forEach(p=> all.push({cm:cm.id, ...p}));
+  });
+  return all;
+}
+
+function startTimer(minutes){
+  let total = minutes*60;
+  const timerEl = document.getElementById("timerEl");
+  clearInterval(timerInterval);
+  timerInterval = setInterval(()=>{
+    total--;
+    const m = Math.floor(total/60);
+    const s = total%60;
+    timerEl.textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+    if(total<=0){
+      clearInterval(timerInterval);
+      timerEl.textContent = "TIME!";
+      gradeExam();
+      alert("Time's up! MCQs auto-graded.");
+    }
+  },1000);
+}
+
+function openExam(){
+  examArea.style.display="block";
+  const allMCQ = shuffle(gatherAllMCQ()).slice(0,20);
+  const allShort = shuffle(gatherAllShorts()).slice(0,5);
+  const allPara = shuffle(gatherAllParagraphs()).slice(0,1);
+
+  examArea.innerHTML = `
+    <div class="exam-head">
+      <div class="timer">Timer: <span id="timerEl">45:00</span></div>
+      <label class="muted">Minutes:
+        <input id="minutesInput" type="number" min="5" max="180" value="45" style="width:70px;">
+      </label>
+      <button onclick="startTimer(+document.getElementById('minutesInput').value)">Start Timer</button>
+      <button onclick="gradeExam()">Submit & Auto-grade MCQs</button>
+      <button onclick="closeExam()">Close Exam</button>
+    </div>
+
+    <div class="exam-section-title">Part 1 — 20 MCQs (no negative marking)</div>
+    <div id="examMCQ">
+      ${allMCQ.map((m, idx)=>`
+        <div class="mcq-item" data-idx="${idx}" data-answer="${m.answer}">
+          <div class="stem">Q${idx+1}. (${m.cm}) ${m.q}</div>
+          ${m.options.map(o=>`
+            <label>
+              <input type="radio" name="mcq${idx}" value="${o}">
+              ${o}
+            </label>
+          `).join("")}
+        </div>
+      `).join("")}
+    </div>
+
+    <div class="exam-section-title">Part 2 — 5 short questions (one-line factual answers)</div>
+    <div id="examShorts">
+      ${allShort.map((s, idx)=>`
+        <div class="qblock">
+          <div class="qtitle">Short ${idx+1}. (${s.cm}) ${s.q}</div>
+          <textarea placeholder="Write your answer..."></textarea>
+          <button class="small-btn" onclick="this.nextElementSibling.classList.toggle('show')">
+            Reveal model answer
+          </button>
+          <div class="answer">${s.a}</div>
+        </div>
+      `).join("")}
+    </div>
+
+    <div class="exam-section-title">Part 3 — 1 paragraph to develop</div>
+    <div id="examPara">
+      ${allPara.map(p=>`
+        <div class="qblock">
+          <div class="qtitle">Prompt. (${p.cm}) ${p.q}</div>
+          <textarea placeholder="Plan/write your paragraph..."></textarea>
+          <button class="small-btn" onclick="this.nextElementSibling.classList.toggle('show')">
+            Reveal safe outline
+          </button>
+          <div class="answer">${p.plan}</div>
+        </div>
+      `).join("")}
+    </div>
+
+    <div id="scoreBox" class="scorebox" style="display:none;"></div>
+  `;
+
+  window.scrollTo({top: examArea.offsetTop-10, behavior:"smooth"});
+}
+
+function gradeExam(){
+  const items = [...document.querySelectorAll("#examMCQ .mcq-item")];
+  let score = 0;
+  const corrections = [];
+
+  items.forEach((item, idx)=>{
+    const correct = item.dataset.answer;
+    const chosen = item.querySelector("input[type=radio]:checked");
+    const val = chosen ? chosen.value : null;
+    const ok = val === correct;
+    if(ok) score++;
+
+    corrections.push({
+      q: idx+1,
+      your: val || "(blank)",
+      correct
+    });
+
+    // mark UI
+    item.style.borderColor = ok ? "#3aa86a" : "#c04b4b";
+    item.style.background = ok ? "#10251a" : "#2a1416";
+  });
+
+  const scoreBox = document.getElementById("scoreBox");
+  scoreBox.style.display = "block";
+  scoreBox.innerHTML = `
+    <div><strong>Your MCQ score:</strong> ${score} / ${items.length}</div>
+    <div class="muted" style="margin-top:6px;">
+      Remember: no negative marking, so blanks are lost points.
+    </div>
+    <h4 style="margin:8px 0 4px; color:#cfd3ff;">Correction sheet</h4>
+    <ul>
+      ${corrections.map(c=>`
+        <li>Q${c.q}: you = <strong>${c.your}</strong> | correct = <strong>${c.correct}</strong></li>
+      `).join("")}
+    </ul>
+  `;
+}
+
+function closeExam(){
+  examArea.style.display="none";
+  clearInterval(timerInterval);
+  timerInterval = null;
+}
+
+// init
+renderTabs();
+renderContent();
+</script>
+</body>
+</html>
